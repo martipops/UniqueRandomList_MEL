@@ -3,13 +3,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * Class for generating random unique lists and performing sorting analysis.
- * Contains the unique random array generator, Selection Sort, and Merge Sort.
- */
 public class App {
-
-    // --- Part 2: Unique Random List Generator ---
 
     /**
      * Generates an array of n unique random integers in the range [1, n*c).
@@ -40,8 +34,6 @@ public class App {
         }
         return result;
     }
-
-    // --- Part 3: Selection Sort Implementation ---
 
     /**
      * Sorts an array of integers using the Selection Sort algorithm.
@@ -75,8 +67,6 @@ public class App {
         }
         return operationCount;
     }
-
-    // --- Part 4: Merge Sort Implementation ---
 
     /**
      * Sorts an array using the Merge Sort algorithm. This is the public interface.
@@ -142,14 +132,7 @@ public class App {
             k++;
             i++;
         }
-        // No need to copy the remaining elements of the second half as they are already
-        // in the correct place relative to k. The assignments made in the first copy
-        // loop suffice.
-        // We *would* copy them if we were not using the original array `arr` as the
-        // target.
     }
-
-    // --- Utility Methods for Analysis ---
 
     /**
      * Formats time in nanoseconds to an appropriate unit (ns, ms, or s).
@@ -190,8 +173,6 @@ public class App {
         Arrays.sort(bestCase);
         return bestCase;
     }
-
-    // --- Main Execution and Data Collection Framework ---
 
     public static void main(String[] args) {
         // Array sizes to test
@@ -255,24 +236,13 @@ public class App {
         long meanOps = totalOps / runs;
         long meanTime = totalTime / runs;
 
-        // 2. Determine true Best and Worst Case Performance
-
-        // Generate a random array to use as a base for best/worst case inputs
         int[] baseArr = generateUniqueRandomLinear(n, c);
 
-        // --- Best Case ---
-        // For Selection Sort, this is an already sorted array (fewer swaps).
-        // For Merge Sort, input arrangement doesn't change O(n log n) but is still
-        // tested.
         int[] bestCaseArr = createBestCase(baseArr);
         long bestTimeStart = System.nanoTime();
         long opsBest = sortFunction.sort(bestCaseArr);
         long opsBestTime = System.nanoTime() - bestTimeStart;
 
-        // --- Worst Case ---
-        // For Selection Sort, this is a reverse sorted array (maximum swaps).
-        // For Merge Sort, input arrangement doesn't change O(n log n) but is still
-        // tested.
         int[] worstCaseArr = createWorstCase(baseArr);
         long worstTimeStart = System.nanoTime();
         long opsWorst = sortFunction.sort(worstCaseArr);
