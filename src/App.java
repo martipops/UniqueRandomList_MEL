@@ -151,6 +151,27 @@ public class App {
 
     // --- Utility Methods for Analysis ---
 
+    /**
+     * Formats time in nanoseconds to an appropriate unit (ns, ms, or s).
+     *
+     * @param nanos The time in nanoseconds.
+     * @return A formatted string with the appropriate unit.
+     */
+    private static String formatTime(long nanos) {
+        if (nanos < 1_000) {
+            // Less than 1 microsecond: show in nanoseconds
+            return String.format("%d ns", nanos);
+        } else if (nanos < 1_000_000_000) {
+            // Less than 1 second: show in milliseconds
+            double millis = nanos / 1_000_000.0;
+            return String.format("%.3f ms", millis);
+        } else {
+            // 1 second or more: show in seconds
+            double seconds = nanos / 1_000_000_000.0;
+            return String.format("%.3f s", seconds);
+        }
+    }
+
     /** Creates a reverse-sorted array (worst case for Selection/Insertion sort). */
     public static int[] createWorstCase(int[] original) {
         int[] worstCase = Arrays.copyOf(original, original.length);
@@ -258,13 +279,13 @@ public class App {
         long opsWorstTime = System.nanoTime() - worstTimeStart;
 
         System.out.println("Algorithm: " + algorithmName);
-        System.out.println("  Empirical Results:");
+        System.out.println("  Results:");
         System.out.printf("    * Average Operations (Random): %d\n", meanOps);
         System.out.printf("    * Best Case Operations (Sorted): %d\n", opsBest);
         System.out.printf("    * Worst Case Operations (Reverse): %d\n", opsWorst);
-        System.out.printf("    * Average Wall Time (Random): %d nanoseconds\n", meanTime);
-        System.out.printf("    * Best Case Wall Time (Sorted): %d nanoseconds\n", opsBestTime);
-        System.out.printf("    * Worst Case Wall Time (Reverse): %d nanoseconds\n", opsWorstTime);
+        System.out.printf("    * Average Wall Time (Random): %s\n", formatTime(meanTime));
+        System.out.printf("    * Best Case Wall Time (Sorted): %s\n", formatTime(opsBestTime));
+        System.out.printf("    * Worst Case Wall Time (Reverse): %s\n", formatTime(opsWorstTime));
     }
 
     // Functional interface to allow passing different sort methods
