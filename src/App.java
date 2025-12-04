@@ -15,7 +15,6 @@ public class App {
      * @return an array of n unique random integers
      */
     public static int[] generateUniqueRandomLinear(int n, int c) {
-        // ... (Your existing implementation goes here)
         int maxVal = n * c;
         Map<Integer, Integer> swaps = new HashMap<>();
         int[] result = new int[n];
